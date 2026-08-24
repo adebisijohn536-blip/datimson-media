@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Datimson Media</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+    <div class="logo">
+        <a href="index.html">Datimson Media</a>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+
+       <ul class="nav-links" id="nav-links">
+
+    <li>
+        <a href="index.html">Home</a>
+    </li>
+
+    <li>
+        <a href="about.html">About</a>
+    </li>
+
+    <li>
+        <a href="services.html">Services</a>
+    </li>
+
+    <li>
+        <a href="portfolio.html">Portfolio</a>
+    </li>
+
+    <li>
+        <a href="booking.html">Booking</a>
+    </li>
+
+    <li>
+        <a href="contact.html">Contact</a>
+    </li>
+
+    <li>
+        <a href="register.html">Register</a>
+    </li>
+
+    <li>
+        <a href="login.html">Login</a>
+    </li>
+
+</ul>
+
+    </ul>
+
+</nav>
+
+
+    <!-- Login Page -->
+
+    <section class="auth-section">
+
+        <div class="auth-container">
+
+            <p class="section-label">WELCOME BACK</p>
+
+            <h1>Login</h1>
+
+            <p class="auth-description">
+                Sign in to manage your Datimson Media bookings.
+            </p>
+
+
+            <form class="auth-form" id="login-form">
+
+                <div class="form-group">
+
+                    <label for="login-email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="remember-row">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        Remember me
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="form-button">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="login-message" class="form-message"></p>
+
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create an account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+  <footer class="site-footer">
+
+    <div class="footer-content">
+
+
+        <div class="footer-brand">
+
+            <h3>
+                Datimson Media
+            </h3>
+
+            <p>
+                Professional wedding photography
+                focused on capturing your story,
+                your emotions and your memories.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Quick Links
+            </h4>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="services.html">
+                Services
+            </a>
+
+            <a href="portfolio.html">
+                Portfolio
+            </a>
+
+            <a href="booking.html">
+                Booking
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Client Area
+            </h4>
+
+            <a href="register.html">
+                Create Account
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h4>
+                Contact
+            </h4>
+
+            <p>
+                Nigeria
+            </p>
+
+            <p>
+                08147470794
+            </p>
+
+            <a
+                href="https://wa.me/2348147470794"
+                target="_blank"
+            >
+                WhatsApp Us
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 Datimson Media.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Wedding Photography
+        </p>
+
+    </div>
+
+</footer>
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", function () {
+
+        navLinks.classList.toggle("active");
+
+    });
+
+
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    const navItems =
+        document.querySelectorAll(".nav-links a");
+
+    navItems.forEach(function (link) {
+
+        if (link.getAttribute("href") === currentPage) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+</script>
+<script>
+
+    const loginForm =
+        document.getElementById("login-form");
+
+    const loginMessage =
+        document.getElementById("login-message");
+
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        loginMessage.textContent =
+            "Login successful. Redirecting...";
+
+        loginMessage.classList.add("success");
+
+
+        setTimeout(function() {
+
+            window.location.href = "dashboard.html";
+
+        }, 1000);
+
+    });
+
+</script>
+
+</body>
+</html>
